@@ -1,0 +1,12 @@
+.DS_Store
+.env
+*.sql
+*.sql.gz
+*.log
+*.zip
+/public/image/
+/storage/cache/
+/storage/download/
+/storage/logs/
+/storage/session/
+/storage/upload/
