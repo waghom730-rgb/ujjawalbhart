@@ -1,5 +1,5 @@
-# OpenCart 3.0.3.3 needs PHP 7, not PHP 8.
-FROM php:7.4-apache
+# The Journal 3 theme refuses to run on PHP 7.4 or newer with OpenCart 3.0.3.3.
+FROM php:7.3-apache
 
 # Debian 11 is retired: its packages are only complete on the archive server.
 RUN printf '%s\n' \
@@ -9,7 +9,8 @@ RUN printf '%s\n' \
 		> /etc/apt/sources.list \
 	&& apt-get update \
 	&& apt-get install -y --no-install-recommends libfreetype6-dev libjpeg62-turbo-dev libpng-dev libwebp-dev libzip-dev \
-	&& docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
+	&& docker-php-ext-configure gd --with-freetype-dir=/usr --with-jpeg-dir=/usr --with-webp-dir=/usr \
+	&& docker-php-ext-configure zip --with-libzip \
 	&& docker-php-ext-install -j2 gd mysqli opcache zip \
 	&& a2enmod expires headers remoteip rewrite \
 	&& rm -rf /var/lib/apt/lists/*
